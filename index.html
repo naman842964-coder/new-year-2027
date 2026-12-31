@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><title>New Year 2027 — A New Chapter</title>
+<style>
+:root{--gold:#e9c77b;--cream:#fff8e9;--muted:#c7c2bb;--glass:rgba(255,255,255,.075)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090b18;color:var(--cream);font-family:Georgia,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(126,76,139,.25),transparent 48%),radial-gradient(ellipse at 90% 65%,rgba(191,143,69,.12),transparent 35%);z-index:-1}
+header{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 20px;position:relative}
+.eyebrow,.kicker{letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(3.4rem,13vw,8rem);line-height:.9;margin:25px 0 16px;font-weight:400;letter-spacing:-.06em}
+h1 span{display:block;color:var(--gold);font-style:italic}.subtitle{font-size:clamp(1rem,3vw,1.3rem);color:var(--muted);max-width:540px;line-height:1.7}
+.countdown{display:flex;gap:clamp(7px,3vw,28px);margin:34px 0 20px}.time{min-width:58px;padding:15px 9px;border:1px solid #8b754b;background:var(--glass);border-radius:14px}
+.time strong{display:block;font:clamp(1.5rem,5vw,2.4rem) Arial;color:var(--gold);font-weight:300}.time small{font:10px Arial;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.btn{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:14px 24px;color:#15111a;background:var(--gold);font:12px Arial;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+section{max-width:1000px;margin:auto;padding:80px 22px}.kicker{text-align:center}h2{text-align:center;font-size:clamp(2rem,7vw,3.5rem);font-weight:400;margin:14px 0 20px}
+.intro{text-align:center;color:var(--muted);line-height:1.8;max-width:650px;margin:auto}.card{margin:35px auto 0;max-width:760px;padding:clamp(22px,5vw,44px);border:1px solid #65563d;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));text-align:center}
+.card p{color:var(--muted);line-height:1.9}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:30px}
+.photo{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--glass);border:1px solid #444;display:grid;place-items:center;color:var(--muted);font:12px Arial}.photo img{width:100%;height:100%;object-fit:cover}
+.controls{text-align:center;margin-top:22px}.hint{font:12px Arial;color:var(--muted);line-height:1.7;margin-top:12px}input[type=file]{display:none}
+footer{text-align:center;padding:35px 20px 55px;color:#8d8990;font:11px Arial;letter-spacing:.12em}
+.spark{position:absolute;color:var(--gold);opacity:.7;animation:float 5s ease-in-out infinite;font-size:22px}.s1{top:18%;left:13%}.s2{top:25%;right:14%}.s3{bottom:16%;left:20%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-13px) rotate(20deg);opacity:1}}
+</style></head><body>
+<header><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+<div class="eyebrow">A moment to remember · 2027</div><h1>New Year <span>2027</span></h1>
+<p class="subtitle">A fresh beginning. New memories. Beautiful moments waiting to happen.</p>
+<div class="countdown"><div class="time"><strong id="days">00</strong><small>Days</small></div><div class="time"><strong id="hours">00</strong><small>Hours</small></div><div class="time"><strong id="minutes">00</strong><small>Minutes</small></div><div class="time"><strong id="seconds">00</strong><small>Seconds</small></div></div>
+<a class="btn" href="#memories">Explore memories</a></header>
+<section><div class="kicker">The year ahead</div><h2>Here’s to new beginnings</h2><p class="intro">May 2027 bring peaceful days, meaningful connections, unexpected happiness, and memories worth keeping forever.</p>
+<div class="card"><div class="kicker">A little reminder</div><h2 style="font-size:clamp(1.8rem,6vw,2.7rem)">Make every moment count.</h2><p>Close the old chapter with gratitude. Welcome the new one with hope.</p></div></section>
+<section id="memories"><div class="kicker">Captured moments</div><h2>Our memory gallery</h2><p class="intro">Add your favourite photos and build a little collection of moments from the year.</p>
+<div class="controls"><label class="btn" for="photos">＋ Add photos</label><input id="photos" type="file" accept="image/*" multiple>
+<p class="hint" id="uploadStatus">Photos are previewed in this browser only. Google Drive upload will be connected after publishing and configuring the authorized domain.</p></div>
+<div class="gallery" id="gallery"><div class="photo">Your memories will appear here</div><div class="photo">A year to remember</div><div class="photo">Beautiful moments</div></div></section>
+<footer>MADE WITH HOPE · WELCOME 2027</footer>
+<script>
+const target=new Date('2027-01-01T00:00:00');
+function tick(){const d=Math.max(0,target-Date.now()),v={days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60};for(const [k,n] of Object.entries(v))document.getElementById(k).textContent=String(n).padStart(2,'0')}
+tick();setInterval(tick,1000);
+const picker=document.getElementById('photos'),gallery=document.getElementById('gallery');
+picker.addEventListener('change',()=>{if(!picker.files.length)return;gallery.innerHTML='';[...picker.files].forEach(f=>{if(!f.type.startsWith('image/'))return;const tile=document.createElement('div'),img=document.createElement('img');tile.className='photo';img.alt='Selected memory';img.src=URL.createObjectURL(f);tile.appendChild(img);gallery.appendChild(tile)});document.getElementById('uploadStatus').textContent='Photo previews loaded. They are not saved online yet; Drive upload is the next setup step.'});
+</script></body></html>
